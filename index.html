@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Зоомагазин "Лапка"</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Зоомагазин "Лапка" - Кабінет власника улюбленця</h1>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <section class="card" id="task1-section">
+            <h2>Список покупок</h2>
+            <form id="todo-form" class="todo-form">
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="Додати зоотовар (напр., Корм для котів чи вітамінний комплекс...)"
+                    required
+                />
+                <button type="submit" class="btn btn-primary">Додати</button>
+            </form>
+
+            <div class="filter-bar" id="filter-bar">
+                <button type="button" class="btn btn-filter active" data-filter="all">Усі</button>
+                <button type="button" class="btn btn-filter" data-filter="active">Потрібно купити</button>
+                <button type="button" class="btn btn-filter" data-filter="completed">У кошику</button>
+            </div>
+
+            <ul id="todo-list" class="todo-list"></ul>
+        </section>
+
+        <section class="card" id="task3-section">
+            <h2>Навігація зоомагазину</h2>
+            <nav class="tabs-nav" id="spa-nav">
+                <button type="button" class="tab-btn active" data-route="home">Головна</button>
+                <button type="button" class="tab-btn" data-route="profile">Профіль</button>
+                <button type="button" class="tab-btn" data-route="settings">Налаштування</button>
+            </nav>
+            <div id="spa-content" class="spa-content"></div>
+        </section>
+
+        <section class="card full-width" id="task4-section">
+            <h2>Цікаві факти про улюбленців</h2>
+            <p class="hint">Натисніть на будь-яку картку тварини</p>
+            <div id="container" class="facts-grid">
+                <div class="item" data-fact="Коти мають по 32 м'язи в кожному вусі, що дозволяє їм повертати вуха на 180 градусів і точно визначати джерело звуку">
+                    <h3>Коти</h3>
+                    <span class="badge">Дізнатися факт</span>
+                </div>
+                <div class="item" data-fact="Відбиток носа кожного собаки є таким самим унікальним, як відбиток пальця людини, і може використовуватися для ідентифікації">
+                    <h3>Собаки</h3>
+                    <span class="badge">Дізнатися факт</span>
+                </div>
+                <div class="item" data-fact="Хвилясті папуги здатні розрізняти до 150 зображень за секунду (людина - лише 16–24) і бачать світ в ультрафіолетовому спектрі">
+                    <h3>Папуги</h3>
+                    <span class="badge">Дізнатися факт</span>
+                </div>
+                <div class="item" data-fact="Морські свинки спілкуються між собою понад 11 різними звуками, а коли дуже радіють, підстрибують у повітрі («попкорнінг»)">
+                    <h3>Гризуни</h3>
+                    <span class="badge">Дізнатися факт</span>
+                </div>
+            </div>
+            <div id="fact-details" class="fact-details">Оберіть картку улюбленця, щоб прочитати цікавий факт від ветеринарів</div>
+        </section>
+
+        <section class="card full-width" id="task2-section">
+            <h2>Складський каталог зоотоварів (2000 позицій)</h2>
+            <div class="benchmark-controls">
+                <button type="button" id="btn-direct" class="btn btn-danger">
+                    Оновити залишки (поштучно)
+                </button>
+                <button type="button" id="btn-fragment" class="btn btn-success">
+                    Оновити залишки (партією)
+                </button>
+                <button type="button" id="btn-clear-table" class="btn btn-secondary">
+                    Очистити таблицю
+                </button>
+            </div>
+
+            <div class="benchmark-results">
+                <div class="metric">
+                    <span>Поштучне оновлення: </span>
+                    <strong id="time-direct">—</strong>
+                </div>
+                <div class="metric">
+                    <span>Пакетне оновлення: </span>
+                    <strong id="time-fragment">—</strong>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="perf-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Назва товару</th>
+                            <th>Категорія</th>
+                            <th>Ціна</th>
+                        </tr>
+                    </thead>
+                    <tbody id="perf-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
